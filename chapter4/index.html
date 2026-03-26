@@ -1,0 +1,119 @@
+<div id="chat-container">
+    <div id="chat-box"></div>
+
+    <div id="input-area">
+        <input type="text" id="user-input" placeholder="Ask your AI...">
+        <button onclick="sendMsg()">Send</button>
+    </div>
+</div>
+
+<script>
+    async function sendMsg() {
+        const input = document.getElementById('user-input').value;
+        const box = document.getElementById('chat-box');
+
+        box.innerHTML += `<p><b>You:</b> ${input}</p>`;
+
+        const res = await fetch('http://localhost:3000/api/chat', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ prompt: input })
+        });
+
+        const data = await res.json();
+        box.innerHTML += `<p><b>AI:</b> ${data.answer}</p>`;
+    }
+</script>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f4f6f9;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+    }
+
+    #chat-container {
+        width: 350px;
+        background: #ffffff;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+    }
+
+    #chat-box {
+        height: 300px;
+        padding: 10px;
+        overflow-y: auto;
+        border-bottom: 1px solid #eee;
+        background: #fafafa;
+    }
+
+    #chat-box p {
+        margin: 8px 0;
+        padding: 8px 10px;
+        border-radius: 8px;
+        max-width: 80%;
+        word-wrap: break-word;
+    }
+
+    #chat-box p b {
+        display: block;
+        margin-bottom: 3px;
+        font-size: 12px;
+        color: #555;
+    }
+
+    /* User message */
+    #chat-box p:nth-child(odd) {
+        background: #007bff;
+        color: white;
+        margin-left: auto;
+        text-align: right;
+    }
+
+    /* AI message */
+    #chat-box p:nth-child(even) {
+        background: #e9ecef;
+        color: #333;
+        margin-right: auto;
+    }
+
+    #input-area {
+        display: flex;
+        padding: 10px;
+        gap: 8px;
+    }
+
+    #user-input {
+        flex: 1;
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        outline: none;
+        font-size: 14px;
+    }
+
+    #user-input:focus {
+        border-color: #007bff;
+    }
+
+    button {
+        padding: 10px 14px;
+        border: none;
+        background: #007bff;
+        color: white;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+
+    button:hover {
+        background: #0056b3;
+    }
+</style>

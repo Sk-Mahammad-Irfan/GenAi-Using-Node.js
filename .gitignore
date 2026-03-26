@@ -1,0 +1,14 @@
+chapter1/node_modules*
+chapter1/.env
+chapter1/package-lock.json
+
+
+chapter2/node_modules*
+chapter2/package-lock.json
+
+chapter3/node_modules*
+chapter3/package-lock.json
+
+chapter4/node_modules*
+chapter4/package-lock.json
+

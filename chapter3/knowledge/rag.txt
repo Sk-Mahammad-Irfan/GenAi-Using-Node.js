@@ -1,0 +1,8 @@
+RAG stands for Retrieval Augmented Generation.
+
+It works by:
+1. Storing documents in a vector database
+2. Retrieving relevant chunks
+3. Feeding them to an LLM
+
+This improves factual accuracy.
